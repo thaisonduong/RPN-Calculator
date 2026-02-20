@@ -8,9 +8,11 @@ public class RpnCalculator {
         System.out.println("Enter RPN expression (e.g. 3 4 + 2 *):");
         String expr = sc.nextLine();
 
+        System.out.println("Enable trace mode? (yes/no)");
+        boolean trace = sc.nextLine().equalsIgnoreCase("yes");
+
         Stack<Double> stack = new ArrayStack<>(100);
-        // improvement 1
-        // using Copilot to learn syntax and how to use regex in java
+
         String[] tokens = expr.trim().split("\\s+");
 
         for (int i = 0; i < tokens.length; i++) {
@@ -18,7 +20,6 @@ public class RpnCalculator {
 
             if (isOperator(t)) {
 
-                // improvement 2: check enough operands
                 if (stack.size() < 2) {
                     System.out.println("Error: Not enough operands for operator " + t);
                     return;
@@ -27,7 +28,6 @@ public class RpnCalculator {
                 double b = stack.pop();
                 double a = stack.pop();
 
-                // improvement 3: division by zero check
                 if (t.equals("/") && b == 0) {
                     System.out.println("Error: Division by zero");
                     return;
@@ -43,17 +43,30 @@ public class RpnCalculator {
 
                 stack.push(result);
 
+                if (trace) {
+                    System.out.println("Token: " + t +
+                            " | a=" + a +
+                            " b=" + b +
+                            " -> push " + result +
+                            " | stack size=" + stack.size());
+                }
+
             } else if (isNumber(t)) {
-                // improvement 4: only parse if it looks like a number
+
                 stack.push(Double.parseDouble(t));
+
+                if (trace) {
+                    System.out.println("Token: " + t +
+                            " -> push " + t +
+                            " | stack size=" + stack.size());
+                }
+
             } else {
-                // improvement 5: unknown token
                 System.out.println("Error: Unknown token " + t);
                 return;
             }
         }
 
-        // improvement 5: final stack must contain exactly one result
         if (stack.size() != 1) {
             System.out.println("Error: Malformed expression (leftover values in stack)");
             return;
@@ -66,8 +79,6 @@ public class RpnCalculator {
         return t.equals("+") || t.equals("-") || t.equals("*") || t.equals("/") || t.equals("^");
     }
 
-    // number check ( using Copilot to learn syntax and how to use regex in java)
-    // learned from MACO module (regex)
     private static boolean isNumber(String t) {
         return t.matches("-?\\d+(\\.\\d+)?");
     }
