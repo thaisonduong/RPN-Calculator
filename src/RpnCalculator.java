@@ -9,7 +9,8 @@ public class RpnCalculator {
         String expr = sc.nextLine();
 
         Stack<Double> stack = new ArrayStack<>(100);
-
+        // improvement 1
+        // using Copilot to learn syntax and how to use regex in java
         String[] tokens = expr.trim().split("\\s+");
 
         for (int i = 0; i < tokens.length; i++) {
@@ -17,7 +18,7 @@ public class RpnCalculator {
 
             if (isOperator(t)) {
 
-                // improvement 1: check enough operands
+                // improvement 2: check enough operands
                 if (stack.size() < 2) {
                     System.out.println("Error: Not enough operands for operator " + t);
                     return;
@@ -26,7 +27,7 @@ public class RpnCalculator {
                 double b = stack.pop();
                 double a = stack.pop();
 
-                // improvement 2: division by zero check
+                // improvement 3: division by zero check
                 if (t.equals("/") && b == 0) {
                     System.out.println("Error: Division by zero");
                     return;
@@ -43,10 +44,10 @@ public class RpnCalculator {
                 stack.push(result);
 
             } else if (isNumber(t)) {
-                // improvement 3: only parse if it looks like a number
+                // improvement 4: only parse if it looks like a number
                 stack.push(Double.parseDouble(t));
             } else {
-                // improvement 4: unknown token
+                // improvement 5: unknown token
                 System.out.println("Error: Unknown token " + t);
                 return;
             }
@@ -65,7 +66,7 @@ public class RpnCalculator {
         return t.equals("+") || t.equals("-") || t.equals("*") || t.equals("/") || t.equals("^");
     }
 
-    // number check
+    // number check ( using Copilot to learn syntax and how to use regex in java)
     // learned from MACO module (regex)
     private static boolean isNumber(String t) {
         return t.matches("-?\\d+(\\.\\d+)?");
